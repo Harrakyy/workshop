@@ -218,9 +218,9 @@ body[data-gaya=ceria]{--paper:#fff7e8;--card:#fff;--ink:#2a2140;--soft:#6b6180;-
 <main class="wrap">
 <form id="f" autocomplete="off">
   <div class="presets" aria-label="Contoh cepat">
-    <button type="button" data-preset="0">Contoh dari slide: workshop 1 jam</button>
-    <button type="button" data-preset="1">Contoh: carousel data pribadi</button>
-    <button type="button" data-preset="2">Contoh: script TikTok</button>
+    <button type="button" data-preset="0">Contoh: carousel hoaks AI</button>
+    <button type="button" data-preset="1">Contoh: script TikTok</button>
+    <button type="button" data-preset="2">Contoh dari slide: workshop 1 jam</button>
     <button type="button" data-preset="3">Kosongkan</button>
   </div>
 
@@ -228,19 +228,19 @@ body[data-gaya=ceria]{--paper:#fff7e8;--card:#fff;--ink:#2a2140;--soft:#6b6180;-
     <legend>Kenalan dulu</legend>
     <p class="hint">Kasih nama dan peran, biar agen-mu punya "jabatan". Opsional, tapi seru buat Show &amp; Tell.</p>
     <label class="f" for="nama">Nama agen</label>
-    <input type="text" id="nama" maxlength="40" placeholder="Misal: Kak Fasil">
+    <input type="text" id="nama" maxlength="40" placeholder="Misal: Si Rapi">
     <label class="f" for="peran">Perannya apa?</label>
     <select id="peran">
-      <option>Fasilitator workshop</option><option>Relawan literasi digital</option><option>Content creator edukasi</option><option>Copywriter media sosial</option><option>Penulis script video pendek</option><option>Humas organisasi mahasiswa</option>
+      <option>Content creator edukasi</option><option>Copywriter media sosial</option><option>Penulis script video pendek</option><option>Humas organisasi mahasiswa</option><option>Relawan literasi digital</option><option>Fasilitator workshop</option>
     </select>
   </fieldset>
 
   <fieldset>
     <legend><span class="pat">1</span>Tujuan</legend>
-    <p class="hint">Agen diberi tujuan, bukan pertanyaan. Mau dia menghasilkan apa?</p>
+    <p class="hint">Agen diberi tujuan, bukan pertanyaan. Konten apa yang mau dia hasilkan?</p>
     <div class="opts" id="jenis"></div>
     <label class="f" for="topik">Tentang apa?</label>
-    <input type="text" id="topik" maxlength="120" placeholder="Misal: memakai AI dengan aman dan bertanggung jawab">
+    <input type="text" id="topik" maxlength="120" placeholder="Misal: cara mengenali hoaks buatan AI">
   </fieldset>
 
   <fieldset>
@@ -251,7 +251,7 @@ body[data-gaya=ceria]{--paper:#fff7e8;--card:#fff;--ink:#2a2140;--soft:#6b6180;-
       <option>Pelajar SMA</option><option>Mahasiswa baru</option><option>Anak muda umum (18–25)</option><option>Orang tua</option><option>Guru</option><option>Pelaku UMKM</option><option>Masyarakat umum</option>
     </select>
     <label class="f" for="konteks">Detail (jumlah, usia, daerah, pengalaman pakai AI)</label>
-    <input type="text" id="konteks" maxlength="160" placeholder="Misal: 20 siswa SMA di Kupang, belum pernah memakai AI">
+    <input type="text" id="konteks" maxlength="160" placeholder="Misal: siswa SMA di Kupang yang aktif di TikTok, baru mulai pakai AI">
     <label class="f">Gaya bahasa</label>
     <div class="chips" id="tone"></div>
   </fieldset>
@@ -277,7 +277,7 @@ body[data-gaya=ceria]{--paper:#fff7e8;--card:#fff;--ink:#2a2140;--soft:#6b6180;-
     <div class="checks" id="guard"></div>
     <label class="f" for="aturan">Tambah batas versi kamu</label>
     <div class="custom">
-      <input type="text" id="aturan" maxlength="140" placeholder="Misal: Contoh harus dari Indonesia timur">
+      <input type="text" id="aturan" maxlength="140" placeholder="Misal: Jangan pakai kata viral">
       <button type="button" class="b2" id="add">Tambah</button>
     </div>
     <ul class="mine" id="mine"></ul>
@@ -414,10 +414,6 @@ body[data-gaya=ceria]{--paper:#fff7e8;--card:#fff;--ink:#2a2140;--soft:#6b6180;-
 <script>
 {
 const JENIS=[
- {id:"workshop",t:"Rencana workshop 1 jam",s:"Agenda, contoh, aktivitas",goal:"Siapkan rencana workshop 1 jam tentang",done:["Ada agenda per 10 menit","3 contoh nyata, masing-masing dengan sumber","1 aktivitas untuk peserta","5 pertanyaan diskusi"],fmt:`- Tabel agenda: Menit | Kegiatan | Tujuan | Bahan yang disiapkan (per blok 10 menit, total 60 menit).
-- 3 contoh nyata (misalnya kasus hoaks atau penipuan), tiap contoh: ringkasan 2 kalimat, kenapa relevan untuk peserta, dan sumbernya.
-- 1 aktivitas: nama, langkah-langkah, durasi, dan alat yang dibutuhkan.
-- 5 pertanyaan diskusi yang memancing peserta berpikir kritis.`},
  {id:"carousel",t:"Carousel Instagram",s:"6 slide + caption",goal:"Buat carousel Instagram tentang",done:["6 slide lengkap: hook, 4 isi, penutup + ajakan","Caption maks 120 kata + 5 hashtag","Setiap fakta punya sumber"],fmt:`- Buat 6 slide. Slide 1 = hook (judul maks 8 kata). Slide 2–5 = isi, tiap slide 1 judul (maks 8 kata) + isi (maks 30 kata). Slide 6 = kesimpulan + ajakan (CTA).
 - Tiap slide kasih saran visual singkat.
 - Tulis caption (maks 120 kata) + 5 hashtag relevan.
@@ -435,7 +431,15 @@ const JENIS=[
 - 3–5 poin utama, masing-masing maks 15 kata.
 - CTA + info penutup.
 - Arahan desain: tata letak, ikon, warna.
-- Daftar sumber di bagian bawah.`}
+- Daftar sumber di bagian bawah.`},
+ {id:"threads",t:"Thread Threads / X",s:"5–7 post bersambung",goal:"Buat thread (Threads/X) tentang",done:["5–7 post, post pertama jadi hook","Tiap post maks 400 karakter","Post terakhir ada ajakan (CTA)","Setiap fakta punya sumber"],fmt:`- 5–7 post bernomor (1/7, 2/7, ...). Post 1 = hook yang bikin orang berhenti scroll.
+- Tiap post maks 400 karakter, satu ide per post.
+- Post terakhir = kesimpulan + ajakan (CTA).
+- Daftar sumber di akhir.`},
+ {id:"workshop",t:"Rencana workshop 1 jam",s:"Agenda, contoh, aktivitas",goal:"Siapkan rencana workshop 1 jam tentang",done:["Ada agenda per 10 menit","3 contoh nyata, masing-masing dengan sumber","1 aktivitas untuk peserta","5 pertanyaan diskusi"],fmt:`- Tabel agenda: Menit | Kegiatan | Tujuan | Bahan yang disiapkan (per blok 10 menit, total 60 menit).
+- 3 contoh nyata (misalnya kasus hoaks atau penipuan), tiap contoh: ringkasan 2 kalimat, kenapa relevan untuk peserta, dan sumbernya.
+- 1 aktivitas: nama, langkah-langkah, durasi, dan alat yang dibutuhkan.
+- 5 pertanyaan diskusi yang memancing peserta berpikir kritis.`}
 ];
 const TONE=["Santai & akrab","Formal & profesional","Lucu & ringan","Inspiratif","Lugas & to the point"];
 const GUARD=[
@@ -501,10 +505,10 @@ BAGIAN 6 — HAK KAMU SEBAGAI PEMILIK DATA
 6.2 Pemilik data berhak mengakses, memperbaiki, dan meminta penghapusan data pribadinya.
 6.3 Pemilik data berhak menarik kembali persetujuan pemrosesan data yang pernah diberikan.`;
 const PRESETS=[
+ {nama:"Si Rapi",peran:"Content creator edukasi",jenis:"carousel",topik:"Cara mengenali hoaks dan penipuan buatan AI",aud:"Pelajar SMA",konteks:"Siswa SMA yang aktif di Instagram dan TikTok, baru mulai pakai AI",tone:"Santai & akrab",tools:["web"],guard:["kutip","nf","pii","izin","cek","adil","ai"],maxt:"3",mine:["Contoh kasus harus dari Indonesia"]},
+ {nama:"Kak Konten",peran:"Penulis script video pendek",jenis:"video",topik:"Jangan asal upload foto KTM dan KTP",aud:"Anak muda umum (18–25)",konteks:"Mahasiswa yang sering bikin konten di TikTok",tone:"Lucu & ringan",tools:["web"],guard:["kutip","nf","pii","izin","cek","ai"],maxt:"3",mine:[]},
  {nama:"Kak Fasil",peran:"Fasilitator workshop",jenis:"workshop",topik:"memakai AI dengan aman dan bertanggung jawab",aud:"Pelajar SMA",konteks:"20 siswa SMA di Kupang, belum pernah memakai AI",tone:"Santai & akrab",tools:["web","tab"],guard:["kutip","nf","pii","izin","cek","adil","ai"],maxt:"3",mine:["Contoh hoaks dan penipuan AI harus dari Indonesia"]},
- {nama:"Si Rapi",peran:"Content creator edukasi",jenis:"carousel",topik:"Cara jaga data pribadi di media sosial",aud:"Mahasiswa baru",konteks:"Mahasiswa baru yang aktif di Instagram dan TikTok",tone:"Santai & akrab",tools:["doc","web"],guard:["kutip","nf","pii","izin","cek","plag"],maxt:"3",mine:["Pakai bahasa Indonesia, maksimal 2 istilah bahasa Inggris"]},
- {nama:"Kak Konten",peran:"Penulis script video pendek",jenis:"video",topik:"Jangan asal upload foto KTM dan KTP",aud:"Anak muda umum (18–25)",konteks:"",tone:"Lucu & ringan",tools:["doc"],guard:["kutip","nf","pii","izin","adil"],maxt:"3",mine:[]},
- {nama:"",peran:"Fasilitator workshop",jenis:"workshop",topik:"",aud:"Pelajar SMA",konteks:"",tone:"Santai & akrab",tools:[],guard:[],maxt:"3",mine:[]}
+ {nama:"",peran:"Content creator edukasi",jenis:"carousel",topik:"",aud:"Pelajar SMA",konteks:"",tone:"Santai & akrab",tools:[],guard:[],maxt:"3",mine:[]}
 ];
 const $=id=>document.getElementById(id);
 const lc=x=>x.charAt(0).toLowerCase()+x.slice(1);
